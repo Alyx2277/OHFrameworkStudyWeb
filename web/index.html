@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fafaf8">
+  <title>线场笔记 · OpenHarmony 学习站</title>
+  <meta name="description" content="团队内部 OpenHarmony 框架学习笔记。Markdown 保存即发布，按四档线宽编排。">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="nav">
+    <div class="nav__inner container">
+      <a class="brand" href="index.html" aria-label="线场笔记首页">
+        <canvas class="brand__mark" data-mini-mark data-src="assets/img/openharmony-logo.png" width="22" height="26" aria-hidden="true"></canvas>
+        <span class="brand__text">线场笔记</span>
+        <span class="brand__tag">OH / INTERNAL</span>
+      </a>
+
+      <nav class="nav__links" aria-label="主导航">
+        <a href="#notes">文章</a>
+        <a href="#paths">路径</a>
+        <a href="#tags">标签</a>
+        <a href="#about">关于</a>
+      </nav>
+
+      <form class="search" id="search-form" role="search">
+        <label class="visually-hidden" for="q">搜索笔记</label>
+        <input class="input" id="q" name="q" type="search" placeholder="搜索笔记…" autocomplete="off">
+        <kbd class="search__hint" aria-hidden="true">/</kbd>
+      </form>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero container" aria-labelledby="hero-title">
+      <div class="hero__text">
+        <p class="eyebrow">OPENHARMONY · TEAM NOTES · 2026</p>
+        <h1 class="display" id="hero-title">把 OpenHarmony<br>读成线场</h1>
+        <p class="hero__lede">团队内部的学习笔记：ArkTS、分布式软总线、图形栈与 HDF 驱动。结构交给四档竖线，颜色取自标记本身——淡蓝与青色，没有渐变，也没有多余装饰。</p>
+        <div class="hero__actions">
+          <a class="btn" href="#notes">浏览笔记</a>
+          <a class="btn" href="#tags">按标签检索</a>
+        </div>
+        <dl class="stats">
+          <div class="stats__item">
+            <dt>笔记</dt>
+            <dd>06</dd>
+          </div>
+          <div class="stats__item">
+            <dt>标签</dt>
+            <dd>06</dd>
+          </div>
+          <div class="stats__item">
+            <dt>最近更新</dt>
+            <dd>03 / 12</dd>
+          </div>
+        </dl>
+      </div>
+
+      <figure class="field-card" data-field-card aria-labelledby="mark-title">
+        <canvas class="field-card__canvas"
+                data-linefield
+                data-src="assets/img/openharmony-logo.png"
+                aria-hidden="true"></canvas>
+        <figcaption class="field-card__inner">
+          <div class="field-card__header">
+            <span class="card-label">MARK / QUANTIZED COLOR</span>
+            <span class="card-status" data-card-status>HOVER TO SCAN</span>
+          </div>
+          <div class="field-card__caption">
+            <p class="card-title" id="mark-title">OpenHarmony</p>
+            <p class="card-meta">150 × 150 源图 · 60 × 60 采样 · 四档线宽 / 取色</p>
+            <a class="source-link" href="assets/img/openharmony-logo.png" target="_blank" rel="noopener">查看原始标记 <span aria-hidden="true">→</span></a>
+          </div>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="notes container" id="notes" aria-labelledby="notes-title">
+      <div class="section-head">
+        <p class="eyebrow">01 / 笔记</p>
+        <h2 class="heading" id="notes-title">最新笔记</h2>
+        <p class="section-head__note">按下标读，或先挑一个标签。</p>
+      </div>
+
+      <div class="tags" id="tags" role="group" aria-label="按标签筛选">
+        <button class="chip is-active" type="button" data-filter="all" aria-pressed="true">全部</button>
+        <button class="chip" type="button" data-filter="arkts" aria-pressed="false">ArkTS</button>
+        <button class="chip" type="button" data-filter="distributed" aria-pressed="false">分布式</button>
+        <button class="chip" type="button" data-filter="graphics" aria-pressed="false">图形</button>
+        <button class="chip" type="button" data-filter="driver" aria-pressed="false">驱动</button>
+        <button class="chip" type="button" data-filter="performance" aria-pressed="false">性能</button>
+      </div>
+
+      <ol class="notes__list" data-note-list>
+        <li class="note" data-tags="arkts source" data-text="ArkTS 状态管理 从 @State 到 ObservedProperty 调用链 观察 标脏 重渲染 源码">
+          <a class="note__link" href="#notes">
+            <span class="note__index" aria-hidden="true">01</span>
+            <span class="note__body">
+              <span class="note__title">ArkTS 状态管理：从 @State 到 ObservedProperty</span>
+              <span class="note__summary">把状态刷新拆成观察、标脏、重渲染三段，逐段对照 ArkUI 的源码实现。</span>
+            </span>
+            <span class="note__meta">
+              <span>2026-03-12</span>
+              <span>1 480 字</span>
+              <span>ArkTS · 源码</span>
+            </span>
+          </a>
+        </li>
+        <li class="note" data-tags="distributed source" data-text="分布式软总线 设备发现 三个握手阶段 组网 认证 传输 源码">
+          <a class="note__link" href="#notes">
+            <span class="note__index" aria-hidden="true">02</span>
+            <span class="note__body">
+              <span class="note__title">分布式软总线：设备发现的三个握手阶段</span>
+              <span class="note__summary">从广播、认证到通道建立，三个阶段各自解决了什么问题。</span>
+            </span>
+            <span class="note__meta">
+              <span>2026-03-08</span>
+              <span>2 060 字</span>
+              <span>分布式 · 源码</span>
+            </span>
+          </a>
+        </li>
+        <li class="note" data-tags="graphics performance" data-text="图形栈 速读 RenderService 一帧 渲染 调度 性能">
+          <a class="note__link" href="#notes">
+            <span class="note__index" aria-hidden="true">03</span>
+            <span class="note__body">
+              <span class="note__title">图形栈速读：RenderService 的一帧是怎么画出来的</span>
+              <span class="note__summary">沿 VSync 走一遍提交、合成与上屏，找出最容易掉帧的那一步。</span>
+            </span>
+            <span class="note__meta">
+              <span>2026-02-27</span>
+              <span>1 720 字</span>
+              <span>图形 · 性能</span>
+            </span>
+          </a>
+        </li>
+        <li class="note" data-tags="driver beginner" data-text="HDF 驱动 配置 编译 加载 第一个驱动 入门">
+          <a class="note__link" href="#notes">
+            <span class="note__index" aria-hidden="true">04</span>
+            <span class="note__body">
+              <span class="note__title">从 HDF 写第一个驱动：配置、编译与加载</span>
+              <span class="note__summary">一个最小可跑的驱动工程，包含 HCS 配置与加载失败的排查清单。</span>
+            </span>
+            <span class="note__meta">
+              <span>2026-02-19</span>
+              <span>2 340 字</span>
+              <span>驱动 · 入门</span>
+            </span>
+          </a>
+        </li>
+        <li class="note" data-tags="performance tools" data-text="冷启动 12 个埋点 启动耗时 拆解 性能 工具">
+          <a class="note__link" href="#notes">
+            <span class="note__index" aria-hidden="true">05</span>
+            <span class="note__body">
+              <span class="note__title">冷启动 12 个埋点：启动耗时拆解</span>
+              <span class="note__summary">从进程创建到首帧，用 12 个时间戳定位真正昂贵的阶段。</span>
+            </span>
+            <span class="note__meta">
+              <span>2026-02-11</span>
+              <span>1 260 字</span>
+              <span>性能 · 工具</span>
+            </span>
+          </a>
+        </li>
+        <li class="note" data-tags="arkts" data-text="ArkTS 并发模型 TaskPool Worker 边界 多线程">
+          <a class="note__link" href="#notes">
+            <span class="note__index" aria-hidden="true">06</span>
+            <span class="note__body">
+              <span class="note__title">ArkTS 并发模型：TaskPool 与 Worker 的边界</span>
+              <span class="note__summary">什么时候该用 TaskPool，什么时候必须自己管 Worker 的生命周期。</span>
+            </span>
+            <span class="note__meta">
+              <span>2026-02-03</span>
+              <span>1 540 字</span>
+              <span>ArkTS · 并发</span>
+            </span>
+          </a>
+        </li>
+      </ol>
+
+      <div class="notes__status">
+        <p class="mono" data-filter-status aria-live="polite">显示 06 / 06 篇</p>
+        <p class="mono notes__empty" data-empty hidden>没有匹配的笔记</p>
+        <button class="link-btn" type="button" data-reset>清空筛选</button>
+      </div>
+    </section>
+
+    <section class="paths container" id="paths" aria-labelledby="paths-title">
+      <div class="section-head">
+        <p class="eyebrow">02 / 路径</p>
+        <h2 class="heading" id="paths-title">从环境到源码</h2>
+        <p class="section-head__note">按顺序读，或直接跳到你在的那一层。</p>
+      </div>
+
+      <div class="paths__grid">
+        <article class="path">
+          <p class="path__index mono">01</p>
+          <h3 class="path__title">入门 · 环境与工具链</h3>
+          <p class="path__desc">DevEco 安装、SDK 目录结构，以及第一个能在真机上跑起来的页面。</p>
+          <a class="path__link" href="#notes">2 篇笔记</a>
+        </article>
+        <article class="path">
+          <p class="path__index mono">02</p>
+          <h3 class="path__title">框架 · ArkTS 与 ArkUI</h3>
+          <p class="path__desc">声明式语法、状态管理、布局约束，以及一次 UI 更新的完整链路。</p>
+          <a class="path__link" href="#notes">2 篇笔记</a>
+        </article>
+        <article class="path">
+          <p class="path__index mono">03</p>
+          <h3 class="path__title">源码 · 内核与子系统</h3>
+          <p class="path__desc">分布式软总线、RenderService 与 HDF，按调用链逐层向下读。</p>
+          <a class="path__link" href="#notes">2 篇笔记</a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="about">
+    <div class="container">
+      <div class="footer__about">
+        <p class="eyebrow">ABOUT / 关于</p>
+        <p class="footer__lede">本站收集团队学习 OpenHarmony 的笔记。内容以 Markdown 保存，发布即更新；视觉采用量化线场——四档线宽、四档取色都来自这枚标记，没有连续值。</p>
+      </div>
+      <div class="footer__inner">
+        <p>内部资料 · 请勿外传</p>
+        <p class="footer__meta">OPENHARMONY TEAM NOTES</p>
+        <p class="footer__params">线宽 <span class="mono">1 / 2 / 3 / 4</span> px</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/linefield.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
+</body>
+</html>

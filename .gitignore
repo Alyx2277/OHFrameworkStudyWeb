@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# 运行时数据
+data/
+logs/
+backup/
+*.db
+*.db-wal
+*.db-shm
+
+# 本地配置
+.env
+config.env
+
+# 编辑器 / 系统
+.idea/
+.DS_Store
+Thumbs.db
+
+# IDE 预览产物
+.trae-html-share-packages/
