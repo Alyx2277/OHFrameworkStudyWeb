@@ -23,3 +23,10 @@ Thumbs.db
 
 # IDE 预览产物
 .trae-html-share-packages/
+
+# 私有内容：只保留目录骨架，文章与配图不入库
+content/private/*
+!content/private/.gitkeep
+!content/private/*/
+content/private/*/*
+!content/private/*/.gitkeep

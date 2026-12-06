@@ -9,11 +9,11 @@
 - `docs/`：一期技术方案与前端设计语言
 - `web/`：多页静态原型与静态资源，无需构建
 - `app/`：FastAPI 后端，负责 Markdown 入库、SQLite 索引与页面渲染
-- `content/`：Markdown 文章与配图，是内容的唯一事实来源
+- `content/`：公开与私有内容；公开部分参与入库，私有部分被 git 忽略
 
 原型已实现：线场渲染的 OpenHarmony 标记、文章列表与标签筛选、前端搜索，以及人员组成、代码仓拉取说明、产品列表、Framework 与 Kernel & Drive 两个专精页；包含响应式布局与 `prefers-reduced-motion` 支持。
 
-后端已实现：`content/posts/` 扫描入库、Front Matter 解析、Markdown 渲染与 HTML 白名单清洗、标签归档、首页/详情/标签/搜索/人员页，以及手动的重新入库接口。热加载、网页上传与编辑器尚未实现。
+后端已实现：`content/public/intro/` 扫描入库、Front Matter 解析、Markdown 渲染与 HTML 白名单清洗、标签归档、首页/详情/标签/搜索/人员页，以及手动的重新入库接口。热加载、网页上传与编辑器尚未实现。
 
 ## 快速预览
 
@@ -37,7 +37,7 @@ python -m venv .venv
 
 打开 <http://127.0.0.1:8000>，页面由 SQLite 中的数据渲染；`/people` 读 `person` 表。
 
-文章以 `content/posts/` 下的 Markdown 为准，服务启动时自动入库。新增或修改文件后执行一次
+文章以 `content/public/intro/` 下的 Markdown 为准，服务启动时自动入库。新增或修改文件后执行一次
 `.venv\Scripts\python -m app.cli ingest`（或 `POST /admin/api/ingest`）即可，一期不做文件热加载。
 
 ## 规划架构
@@ -62,9 +62,14 @@ python -m venv .venv
 │   ├── cli.py                # 命令行：ingest / add-person / list-people
 │   └── templates/            # Jinja2 模板
 ├── content/                  # 内容根目录（唯一事实来源，可整目录备份）
-│   └── posts/
-│       ├── 2026/03-arkts-state/index.md   # 目录形式：适合带配图的长文
-│       └── 2026/04-ipc-overview.md        # 单文件形式：短笔记
+│   ├── public/               # 公开内容，参与入库与展示
+│   │   └── intro/            # 入门，首页展示
+│   │       ├── 2026/03-arkts-state/index.md   # 目录形式：适合带配图的长文
+│   │       └── 2026/04-ipc-overview.md        # 单文件形式：短笔记
+│   └── private/              # 私有内容，被 .gitignore 忽略，一期不实现
+│       ├── expert/           # 专精（仅 .gitkeep 入库）
+│       ├── repo/             # 代码仓
+│       └── products/         # 产品
 ├── data/blog.db              # SQLite 索引（自动生成，可删可重建）
 ├── docs/
 │   ├── design-v1.md          # 一期技术方案：入库、索引、搜索、部署
@@ -84,60 +89,11 @@ python -m venv .venv
 
 ## 写作规范
 
-### 文章放哪里
+- **公开·入门**：`content/public/intro/`，参与入库，展示在首页与标签页；
+- **私有**：`content/private/{expert,repo,products}/`，已被 `.gitignore` 忽略，一期只保留目录骨架、不参与入库；
+- 文章语法（目录形式、Front Matter、tag 归属、Markdown 支持范围、相对链接与图片）见 [文章语法规范](docs/content-spec.md)。
 
-一篇一个文件或一个目录，**文件路径就是 slug 与 URL**：
-
-| 文件 | 访问地址 |
-| --- | --- |
-| `content/posts/2026/03-arkts-state/index.md` | `/post/2026/03-arkts-state` |
-| `content/posts/2026/04-ipc-overview.md` | `/post/2026/04-ipc-overview` |
-
-- 目录形式适合带配图的长文：图片放同目录 `assets/`，正文写 `./assets/x.png`，入库时自动改写为 `/media/posts/2026/03-arkts-state/assets/x.png`。
-- 目录名建议 `{两位月份}-{英文短名}`，不转拼音、不用空格，避免改标题就改 URL。
-- 以 `_` 或 `.` 开头的文件/目录不入库。
-- 删除文件后重新入库，对应文章会标记为 deleted，不再对外展示。
-
-### Front Matter
-
-每篇开头用 YAML 写元信息，入库时解析；字段缺失走默认值：
-
-```markdown
----
-title: ArkTS 状态管理：从 @State 到 ObservedProperty
-date: 2026-03-12
-author: 张三
-tags: [ArkTS, 状态管理, 源码分析]
-summary: 把状态刷新拆成观察、标脏、重渲染三段，逐段对照 ArkUI 的源码实现。
-status: published
-series: OpenHarmony 入门
-level: intermediate
----
-
-正文从这里开始……
-```
-
-| 字段 | 必填 | 缺省行为 |
-| --- | --- | --- |
-| `title` | 否 | 取正文第一个一级标题，再缺省用 slug |
-| `date` | 否 | 取文件修改时间 |
-| `author` | 否 | 空，页面显示"未署名" |
-| `tags` | 否 | 空数组 |
-| `summary` | 否 | 取正文前 120 字纯文本 |
-| `status` | 否 | `published`；写 `draft` 则不入列表 |
-| `series` / `level` | 否 | 空，仅展示用 |
-
-正文支持表格、围栏代码块（带语言标识即高亮）、脚注、任务列表、`!!! note/warning` 提示块；
-站内相对链接 `[x](../04-ipc-overview.md)` 会自动改写成 `/post/2026/04-ipc-overview`。
-原始 HTML 会经白名单清洗，`script`/`iframe`/`style` 与事件属性会被剔除。
-
-### tag 怎么写到能被归档
-
-- 写在 Front Matter 的 `tags` 里，YAML 数组或逗号分隔字符串都认：`tags: [ArkTS, 源码分析]` 或 `tags: ArkTS, 源码分析`。
-- 入库时自动去空格、去重、最多保留 8 个，并写入 `tag` / `post_tag` 两张表。
-- 标签名直接作为 URL（`/tag/ArkTS`），因此不要带 `/`（会被替换成 `-`）与多余标点；中文标签可直接用。
-- 首页的标签按钮、标签页与文章列表的标签全部由数据库生成，不需要改模板。
-- 标签只影响归档与检索，不决定文章路径；slug 永远来自文件路径。
+入库命令：`python -m app.cli ingest`，或 `POST /admin/api/ingest`。
 
 ### 人员表
 
@@ -152,6 +108,7 @@ level: intermediate
 
 ## 文档
 
+- [文章语法规范](docs/content-spec.md)
 - [一期技术方案](docs/design-v1.md)
 - [前端设计语言](docs/design-language.md)
 

@@ -1,4 +1,4 @@
-"""Markdown 入库：扫描 content/posts → 解析 → 渲染 → 落库 → 归档标签。
+"""Markdown 入库：扫描 content/public/intro → 解析 → 渲染 → 落库 → 归档标签。
 
 一期不做文件监听，启动时与 POST /admin/api/ingest 各触发一次全量增量扫描。
 """
@@ -141,7 +141,7 @@ def sync_file(conn, path: Path, rel: str) -> str:
 
 
 def sync_all() -> dict:
-    """扫描整个 content/posts，返回各类处理条数。"""
+    """扫描整个公开文章根目录（content/public/intro），返回各类处理条数。"""
     POSTS_DIR.mkdir(parents=True, exist_ok=True)
     counts = {"ok": 0, "skipped": 0, "error": 0, "deleted": 0}
     conn = db.connect()
