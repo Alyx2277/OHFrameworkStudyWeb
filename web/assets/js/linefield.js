@@ -245,7 +245,6 @@
       written: false
     };
 
-    this.statusElement = this.card.querySelector('[data-card-status]');
     this.bind();
 
     var self = this;
@@ -266,7 +265,6 @@
     this.card.addEventListener('pointerenter', function (event) {
       if (event.pointerType !== 'touch') self.hovered = true;
       self.pulseAt(event, true);
-      self.setStatus();
       requestFrame();
     });
 
@@ -279,7 +277,6 @@
     this.card.addEventListener('pointerdown', function (event) {
       self.hovered = true;
       self.pulseAt(event, true);
-      self.setStatus();
       requestFrame();
     });
 
@@ -287,7 +284,6 @@
       self.hovered = false;
       self.pointer.pulse = 0;
       self.resetTilt();
-      self.setStatus();
       requestFrame();
     };
 
@@ -299,13 +295,11 @@
 
     this.card.addEventListener('focusin', function () {
       self.focused = true;
-      self.setStatus();
       requestFrame();
     });
 
     this.card.addEventListener('focusout', function (event) {
       if (!self.card.contains(event.relatedTarget)) self.focused = false;
-      self.setStatus();
       requestFrame();
     });
 
@@ -349,14 +343,6 @@
     this.tilt.targetRy = 0;
     this.tilt.targetTy = 0;
     this.card.classList.remove('is-lifted');
-  };
-
-  LineField.prototype.setStatus = function () {
-    if (!this.statusElement) return;
-    var active = this.hovered || this.focused;
-    var text = active ? 'SIGNAL FOUND' : 'HOVER TO SCAN';
-    if (text !== this.statusElement.textContent) this.statusElement.textContent = text;
-    this.statusElement.classList.toggle('is-active', active);
   };
 
   LineField.prototype.syncSize = function () {

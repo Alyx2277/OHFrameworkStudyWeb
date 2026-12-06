@@ -20,10 +20,11 @@
       </a>
 
       <nav class="nav__links" aria-label="主导航">
-        <a href="#notes">文章</a>
-        <a href="#paths">路径</a>
-        <a href="#tags">标签</a>
-        <a href="#about">关于</a>
+        <a href="#notes">笔记</a>
+        <a href="people.html">人员</a>
+        <a href="repo.html">代码仓</a>
+        <a href="products.html">产品</a>
+        <a href="framework.html">专精</a>
       </nav>
 
       <form class="search" id="search-form" role="search">
@@ -37,9 +38,9 @@
   <main id="main">
     <section class="hero container" aria-labelledby="hero-title">
       <div class="hero__text">
-        <p class="eyebrow">OPENHARMONY · TEAM NOTES · 2026</p>
-        <h1 class="display" id="hero-title">把 OpenHarmony<br>读成线场</h1>
-        <p class="hero__lede">一份持续生长的 OpenHarmony 学习笔记：ArkTS、分布式软总线、图形栈与 HDF 驱动。结构交给四档竖线，颜色取自标记本身——淡蓝与青色，没有渐变，也没有多余装饰。</p>
+        <p class="eyebrow">OPENHARMONY · STUDY NOTES · 2026</p>
+        <h1 class="display" id="hero-title">入坑 OpenHarmony</h1>
+        <p class="hero__lede">OpenHarmony 是开放原子开源基金会孵化的开源操作系统。这里记录我们从 ArkTS、分布式软总线到图形栈与 HDF 驱动的阅读与实验，尽量把每一步写成可以复现的笔记。</p>
         <div class="hero__actions">
           <a class="btn" href="#notes">浏览笔记</a>
           <a class="btn" href="#tags">按标签检索</a>
@@ -66,15 +67,7 @@
                 data-src="assets/img/openharmony-logo.png"
                 aria-hidden="true"></canvas>
         <figcaption class="field-card__inner">
-          <div class="field-card__header">
-            <span class="card-label">MARK / QUANTIZED COLOR</span>
-            <span class="card-status" data-card-status>HOVER TO SCAN</span>
-          </div>
-          <div class="field-card__caption">
-            <p class="card-title" id="mark-title">OpenHarmony</p>
-            <p class="card-meta">150 × 150 源图 · 60 × 60 采样 · 四档线宽 / 取色</p>
-            <a class="source-link" href="assets/img/openharmony-logo.png" target="_blank" rel="noopener">查看原始标记 <span aria-hidden="true">→</span></a>
-          </div>
+          <p class="card-title" id="mark-title">OpenHarmony</p>
         </figcaption>
       </figure>
     </section>
@@ -188,47 +181,17 @@
         <button class="link-btn" type="button" data-reset>清空筛选</button>
       </div>
     </section>
-
-    <section class="paths container" id="paths" aria-labelledby="paths-title">
-      <div class="section-head">
-        <p class="eyebrow">02 / 路径</p>
-        <h2 class="heading" id="paths-title">从环境到源码</h2>
-        <p class="section-head__note">按顺序读，或直接跳到你在的那一层。</p>
-      </div>
-
-      <div class="paths__grid">
-        <article class="path">
-          <p class="path__index mono">01</p>
-          <h3 class="path__title">入门 · 环境与工具链</h3>
-          <p class="path__desc">DevEco 安装、SDK 目录结构，以及第一个能在真机上跑起来的页面。</p>
-          <a class="path__link" href="#notes">2 篇笔记</a>
-        </article>
-        <article class="path">
-          <p class="path__index mono">02</p>
-          <h3 class="path__title">框架 · ArkTS 与 ArkUI</h3>
-          <p class="path__desc">声明式语法、状态管理、布局约束，以及一次 UI 更新的完整链路。</p>
-          <a class="path__link" href="#notes">2 篇笔记</a>
-        </article>
-        <article class="path">
-          <p class="path__index mono">03</p>
-          <h3 class="path__title">源码 · 内核与子系统</h3>
-          <p class="path__desc">分布式软总线、RenderService 与 HDF，按调用链逐层向下读。</p>
-          <a class="path__link" href="#notes">2 篇笔记</a>
-        </article>
-      </div>
-    </section>
   </main>
 
-  <footer class="footer" id="about">
+  <footer class="footer">
     <div class="container">
       <div class="footer__about">
         <p class="eyebrow">ABOUT / 关于</p>
-        <p class="footer__lede">入坑开源鸿蒙（FallinOpenHarmony）是一个开源的 OpenHarmony 学习笔记站。内容以 Markdown 保存，发布即更新；视觉采用量化线场——四档线宽、四档取色都来自这枚标记，没有连续值。</p>
+        <p class="footer__lede">入坑开源鸿蒙（FallinOpenHarmony）是一个开源的 OpenHarmony 学习笔记站。内容覆盖 ArkTS、分布式软总线、图形栈、内核与 HDF 驱动，按主题持续更新。</p>
       </div>
       <div class="footer__inner">
         <p>开源项目 · 欢迎共建</p>
         <p class="footer__meta">FALLIN OPENHARMONY</p>
-        <p class="footer__params">线宽 <span class="mono">1 / 2 / 3 / 4</span> px</p>
       </div>
     </div>
   </footer>

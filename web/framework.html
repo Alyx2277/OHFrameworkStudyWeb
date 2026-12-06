@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fafaf8">
+  <title>深入专精 Framework · 入坑开源鸿蒙</title>
+  <meta name="description" content="OpenHarmony Framework 专精路径：ArkTS 运行时、ArkUI、图形栈、分布式与包管理。">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="nav">
+    <div class="nav__inner container">
+      <a class="brand" href="index.html" aria-label="入坑开源鸿蒙首页">
+        <canvas class="brand__mark" data-mini-mark data-src="assets/img/openharmony-logo.png" width="22" height="26" aria-hidden="true"></canvas>
+        <span class="brand__text">入坑开源鸿蒙</span>
+        <span class="brand__tag">FALLIN OH</span>
+      </a>
+
+      <nav class="nav__links" aria-label="主导航">
+        <a href="index.html">首页</a>
+        <a href="people.html">人员</a>
+        <a href="repo.html">代码仓</a>
+        <a href="products.html">产品</a>
+        <a href="framework.html" aria-current="page">专精</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head container" aria-labelledby="page-title">
+      <div class="page-head__row">
+        <div>
+          <p class="eyebrow">FRAMEWORK / 深入专精</p>
+          <h1 class="page-title" id="page-title">沿一次 UI 更新<br>往下读三层</h1>
+          <p class="page-lede">从 ArkTS 的状态变更开始，经过 ArkUI 的标脏与布局，落到图形栈的合成与上屏。每个模块只回答一个问题：这一步到底发生了什么。</p>
+          <div class="track-switch" role="group" aria-label="专精方向">
+            <a class="track-link" href="framework.html" aria-current="page">Framework</a>
+            <a class="track-link" href="kernel.html">Kernel &amp; Drive</a>
+          </div>
+        </div>
+        <canvas class="page-head__mark" data-mini-mark data-src="assets/img/openharmony-logo.png" width="56" height="66" aria-hidden="true"></canvas>
+      </div>
+
+      <dl class="page-meta">
+        <div>
+          <dt>模块</dt>
+          <dd>06</dd>
+        </div>
+        <div>
+          <dt>在读</dt>
+          <dd>03</dd>
+        </div>
+        <div>
+          <dt>入口</dt>
+          <dd>ArkTS</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="section container" aria-labelledby="levels-title">
+      <div class="section-head">
+        <p class="eyebrow">01 / 深度</p>
+        <h2 class="heading" id="levels-title">四层深度</h2>
+        <p class="section-head__note">每一层都要有一个可验证的产出。</p>
+      </div>
+
+      <div class="levels">
+        <article class="level">
+          <p class="level__no mono">L-01</p>
+          <h3 class="level__title">会用</h3>
+          <p class="level__desc">能写出页面，理解声明式语法与状态绑定的基本规则。</p>
+        </article>
+        <article class="level">
+          <p class="level__no mono">L-02</p>
+          <h3 class="level__title">会读</h3>
+          <p class="level__desc">能沿调用链读完一次更新，说清每一步的输入与输出。</p>
+        </article>
+        <article class="level">
+          <p class="level__no mono">L-03</p>
+          <h3 class="level__title">会改</h3>
+          <p class="level__desc">能定位一处源码，做最小改动并验证行为变化。</p>
+        </article>
+        <article class="level">
+          <p class="level__no mono">L-04</p>
+          <h3 class="level__title">会讲</h3>
+          <p class="level__desc">能写出一篇可复现的笔记，让别人按步骤走通。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section container" aria-labelledby="modules-title">
+      <div class="section-head">
+        <p class="eyebrow">02 / 模块</p>
+        <h2 class="heading" id="modules-title">在读模块</h2>
+        <p class="section-head__note">按依赖顺序排列，不必严格线性。</p>
+      </div>
+
+      <ol class="modules">
+        <li class="module">
+          <span class="module__index mono">01</span>
+          <div>
+            <h3 class="module__title">ArkTS 运行时</h3>
+            <p class="module__desc">字节码、GC、TaskPool 与 Worker 的边界。重点是一次状态变更如何进入运行时。</p>
+            <p class="module__tags"><span class="tag">运行时</span><span class="tag">ArkTS</span><span class="tag">并发</span></p>
+          </div>
+          <span class="module__status mono status--reading">在读</span>
+        </li>
+        <li class="module">
+          <span class="module__index mono">02</span>
+          <div>
+            <h3 class="module__title">ArkUI 声明式框架</h3>
+            <p class="module__desc">状态管理、布局约束、标脏与重渲染。把 @State 到组件刷新的链路拆成可对照的节点。</p>
+            <p class="module__tags"><span class="tag">UI</span><span class="tag">状态</span><span class="tag">布局</span></p>
+          </div>
+          <span class="module__status mono status--reading">在读</span>
+        </li>
+        <li class="module">
+          <span class="module__index mono">03</span>
+          <div>
+            <h3 class="module__title">图形栈</h3>
+            <p class="module__desc">RenderService、VSync、合成与上屏。沿一帧的路径找出最容易被忽略的等待点。</p>
+            <p class="module__tags"><span class="tag">图形</span><span class="tag">渲染</span><span class="tag">性能</span></p>
+          </div>
+          <span class="module__status mono status--reading">在读</span>
+        </li>
+        <li class="module">
+          <span class="module__index mono">04</span>
+          <div>
+            <h3 class="module__title">分布式软总线</h3>
+            <p class="module__desc">设备发现、认证、组网与传输。三个阶段各自解决什么问题，失败时先看哪一层。</p>
+            <p class="module__tags"><span class="tag">分布式</span><span class="tag">组网</span><span class="tag">传输</span></p>
+          </div>
+          <span class="module__status mono">待读</span>
+        </li>
+        <li class="module">
+          <span class="module__index mono">05</span>
+          <div>
+            <h3 class="module__title">多媒体与相机</h3>
+            <p class="module__desc">采集、编码、送显的 buffer 流转，以及跨进程传递时的拷贝与生命周期。</p>
+            <p class="module__tags"><span class="tag">多媒体</span><span class="tag">相机</span><span class="tag">Buffer</span></p>
+          </div>
+          <span class="module__status mono">待读</span>
+        </li>
+        <li class="module">
+          <span class="module__index mono">06</span>
+          <div>
+            <h3 class="module__title">包管理与 Ability</h3>
+            <p class="module__desc">应用生命周期、安装与拉起。理解一次点击之后，系统按什么顺序创建进程与页面。</p>
+            <p class="module__tags"><span class="tag">应用模型</span><span class="tag">Ability</span><span class="tag">Bundle</span></p>
+          </div>
+          <span class="module__status mono status--done">已读</span>
+        </li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__about">
+        <p class="eyebrow">ABOUT / 关于</p>
+        <p class="footer__lede">入坑开源鸿蒙（FallinOpenHarmony）是一个开源的 OpenHarmony 学习笔记站。内容覆盖 ArkTS、分布式软总线、图形栈、内核与 HDF 驱动，按主题持续更新。</p>
+      </div>
+      <div class="footer__inner">
+        <p>开源项目 · 欢迎共建</p>
+        <p class="footer__meta">FALLIN OPENHARMONY</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/linefield.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
+</body>
+</html>

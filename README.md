@@ -7,9 +7,9 @@
 一期仍在开发中，仓库现包含两样东西：
 
 - `docs/`：一期技术方案与前端设计语言
-- `web/`：可运行的首页静态原型，无需构建
+- `web/`：可运行的多页静态原型，无需构建
 
-原型已实现：线场渲染的 OpenHarmony 标记、文章列表与标签筛选、前端搜索、学习路径、响应式布局，以及 `prefers-reduced-motion` 支持。
+原型已实现：线场渲染的 OpenHarmony 标记、文章列表与标签筛选、前端搜索，以及人员组成、代码仓拉取说明、产品列表、Framework 与 Kernel & Drive 两个专精页；包含响应式布局与 `prefers-reduced-motion` 支持。
 
 ## 快速预览
 
@@ -38,8 +38,13 @@ python -m http.server 8000 --directory web
 │   ├── design-language.md    # 前端设计语言与线场实现规格
 │   ├── design.md             # 量化线场风格参考
 │   └── stylekit-brand-line-cards.html
-├── web/                      # 首页静态原型
-│   ├── index.html
+├── web/                      # 多页静态原型
+│   ├── index.html            # 首页与最新笔记
+│   ├── people.html           # 人员组成
+│   ├── repo.html             # 代码仓拉取说明
+│   ├── products.html         # 产品列表
+│   ├── framework.html        # Framework 专精
+│   ├── kernel.html           # Kernel & Drive 专精
 │   └── assets/{css,js,img}
 └── assets/pic/               # 原始 logo
 ```
@@ -51,5 +56,5 @@ python -m http.server 8000 --directory web
 
 ## 说明
 
-- 原型中的文章标题、日期、字数与标签为占位数据，文章链接暂时指向页内锚点。
+- 原型中的文章、成员、产品与模块状态均为占位数据，文章链接暂时指向页内锚点。
 - 本仓库为开源版本：前后端代码与通用设计文档均开源；内部技术文档与运营资料另行维护，不包含在本仓库。

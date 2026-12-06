@@ -1,6 +1,40 @@
-/** 首页交互：标签筛选、站内搜索（当前为前端过滤，后续接服务端搜索）。 */
+/** 站点交互：代码复制、标签筛选与站内搜索（当前为前端过滤，后续接服务端搜索）。 */
 (function () {
   'use strict';
+
+  function initCopy() {
+    var buttons = document.querySelectorAll('[data-copy]');
+    Array.prototype.forEach.call(buttons, function (button) {
+      button.addEventListener('click', function () {
+        var block = button.closest('.code');
+        var pre = block ? block.querySelector('pre') : null;
+        if (!pre) return;
+        var text = pre.textContent;
+        var done = function () {
+          button.textContent = '已复制';
+          window.setTimeout(function () {
+            button.textContent = '复制';
+          }, 1600);
+        };
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(done);
+        } else {
+          var area = document.createElement('textarea');
+          area.value = text;
+          area.setAttribute('readonly', '');
+          area.style.position = 'fixed';
+          area.style.opacity = '0';
+          document.body.appendChild(area);
+          area.select();
+          document.execCommand('copy');
+          document.body.removeChild(area);
+          done();
+        }
+      });
+    });
+  }
+
+  initCopy();
 
   var list = document.querySelector('[data-note-list]');
   if (!list) return;
