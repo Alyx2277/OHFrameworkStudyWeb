@@ -10,6 +10,7 @@
       </span>
       <span class="note__meta">
         <span>{{ post.pub_date }}</span>
+        <span>{{ post.author or "未署名" }}</span>
         <span>{{ post.word_count }} 字</span>
         <span>{{ post.tags | join(' · ') }}</span>
       </span>

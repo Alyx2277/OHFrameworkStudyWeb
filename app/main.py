@@ -7,7 +7,7 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 
 from fastapi import Depends, FastAPI, HTTPException, Request
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
@@ -17,8 +17,8 @@ from .config import PAGE_SIZE, POSTS_DIR, WEB_DIR
 TEMPLATES_DIR = Path(__file__).resolve().parent / "templates"
 templates = Jinja2Templates(directory=str(TEMPLATES_DIR))
 
-# 原型里的其余静态页，后端直接透传，避免导航 404。
-LEGACY_PAGES = {"index", "people", "repo", "products", "framework", "kernel"}
+# 尚未接入后端的占位页，直接透传静态文件。
+LEGACY_PAGES = {"repo", "products", "framework", "kernel"}
 
 
 @asynccontextmanager
@@ -124,6 +124,16 @@ def healthz(conn=Depends(get_db)):
 def trigger_ingest():
     """手工投放文章后调用一次即可入库；未做热加载。"""
     return ingest.sync_all()
+
+
+@app.get("/index.html")
+def legacy_index():
+    return RedirectResponse("/")
+
+
+@app.get("/people.html")
+def legacy_people():
+    return RedirectResponse("/people")
 
 
 @app.get("/{name}.html")

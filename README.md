@@ -6,26 +6,14 @@
 
 一期仍在开发中，仓库现包含四样东西：
 
-- `docs/`：一期技术方案与前端设计语言
-- `web/`：多页静态原型与静态资源，无需构建
+- `docs/`：一期技术方案、前端设计语言与文章语法规范
 - `app/`：FastAPI 后端，负责 Markdown 入库、SQLite 索引与页面渲染
 - `content/`：公开与私有内容；公开部分参与入库，私有部分被 git 忽略
+- `web/`：静态资源（CSS/JS/图片）与尚未接入后端的占位页
 
-原型已实现：线场渲染的 OpenHarmony 标记、文章列表与标签筛选、前端搜索，以及人员组成、代码仓拉取说明、产品列表、Framework 与 Kernel & Drive 两个专精页；包含响应式布局与 `prefers-reduced-motion` 支持。
+页面现状：首页、文章详情、标签、搜索、人员全部由后端从 `content/` 与 SQLite 实时渲染，没有前端模拟数据；代码仓、产品、专精（Framework / Kernel & Drive）为占位页。
 
-后端已实现：`content/public/intro/` 扫描入库、Front Matter 解析、Markdown 渲染与 HTML 白名单清洗、标签归档、首页/详情/标签/搜索/人员页，以及手动的重新入库接口。热加载、网页上传与编辑器尚未实现。
-
-## 快速预览
-
-需要 Python 3：
-
-```powershell
-python -m http.server 8000 --directory web
-```
-
-打开 <http://localhost:8000>。此时看到的是 `web/` 下的静态原型。
-
-## 运行后端
+## 运行
 
 需要 Python 3.11+：
 
@@ -35,7 +23,7 @@ python -m venv .venv
 .venv\Scripts\python -m uvicorn app.main:app --reload
 ```
 
-打开 <http://127.0.0.1:8000>，页面由 SQLite 中的数据渲染；`/people` 读 `person` 表。
+打开 <http://127.0.0.1:8000>。首页文章来自 `content/public/intro/`，人员来自 `person` 表，模板里没有硬编码示例。
 
 文章以 `content/public/intro/` 下的 Markdown 为准，服务启动时自动入库。新增或修改文件后执行一次
 `.venv\Scripts\python -m app.cli ingest`（或 `POST /admin/api/ingest`）即可，一期不做文件热加载。
@@ -76,13 +64,11 @@ python -m venv .venv
 │   ├── design-language.md    # 前端设计语言与线场实现规格
 │   ├── design.md             # 量化线场风格参考
 │   └── stylekit-brand-line-cards.html
-├── web/                      # 多页静态原型与静态资源
-│   ├── index.html            # 静态原型首页
-│   ├── people.html           # 静态原型人员页
-│   ├── repo.html             # 代码仓拉取说明
-│   ├── products.html         # 产品列表
-│   ├── framework.html        # Framework 专精
-│   ├── kernel.html           # Kernel & Drive 专精
+├── web/                      # 静态资源与占位页
+│   ├── repo.html             # 代码仓（占位）
+│   ├── products.html         # 产品（占位）
+│   ├── framework.html        # Framework 专精（占位）
+│   ├── kernel.html           # Kernel & Drive 专精（占位）
 │   └── assets/{css,js,img}   # 由后端挂在 /assets
 └── assets/pic/               # 原始 logo
 ```
@@ -114,5 +100,5 @@ python -m venv .venv
 
 ## 说明
 
-- 原型中的文章、成员、产品与模块状态均为占位数据，文章链接暂时指向页内锚点。
+- 代码仓、产品与专精页为占位页，内容待后续实现；首页与人员页不含模拟数据。
 - 本仓库为开源版本：前后端代码与通用设计文档均开源；内部技术文档与运营资料另行维护，不包含在本仓库。
