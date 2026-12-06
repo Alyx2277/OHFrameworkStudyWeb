@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fafaf8">
-  <title>代码仓拉取说明 · 入坑开源鸿蒙</title>
-  <meta name="description" content="从配置 SSH 到 repo sync，再到第一次编译的 OpenHarmony 源码拉取说明。">
+  <title>代码仓 · 入坑开源鸿蒙</title>
+  <meta name="description" content="代码仓页面待实现。">
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
@@ -34,156 +34,15 @@
       <div class="page-head__row">
         <div>
           <p class="eyebrow">REPOSITORY / 代码仓</p>
-          <h1 class="page-title" id="page-title">把源码<br>拉下来</h1>
-          <p class="page-lede">从一台干净的机器开始：装工具、配 SSH、初始化清单、同步代码，最后跑通一次编译。命令以 OpenHarmony 主 manifest 为例，分支按你实际使用的版本替换。</p>
+          <h1 class="page-title" id="page-title">代码仓</h1>
+          <p class="page-lede">页面待实现。</p>
         </div>
         <canvas class="page-head__mark" data-mini-mark data-src="assets/img/openharmony-logo.png" width="56" height="66" aria-hidden="true"></canvas>
       </div>
-
-      <dl class="page-meta">
-        <div>
-          <dt>步骤</dt>
-          <dd>05</dd>
-        </div>
-        <div>
-          <dt>默认分支</dt>
-          <dd>master</dd>
-        </div>
-        <div>
-          <dt>磁盘建议</dt>
-          <dd>≥ 100 GB</dd>
-        </div>
-      </dl>
     </section>
 
-    <section class="section container" aria-labelledby="steps-title">
-      <div class="section-head">
-        <p class="eyebrow">01 / 步骤</p>
-        <h2 class="heading" id="steps-title">五步拉通</h2>
-        <p class="section-head__note">每条命令都可以直接复制。</p>
-      </div>
-
-      <div class="doc-layout">
-        <ol class="steps">
-          <li class="step">
-            <span class="step__index mono">01</span>
-            <div>
-              <h3 class="step__title">准备基础工具</h3>
-              <p class="step__desc">Git、Python 3.9+ 与 repo 工具。把 <code>~/bin</code> 放进 PATH，后续命令才能直接调用 repo。</p>
-              <div class="step__body">
-                <div class="code">
-                  <div class="code__head">
-                    <span>bash / 安装</span>
-                    <button class="copy" type="button" data-copy>复制</button>
-                  </div>
-                  <pre><code>sudo apt install git python3 python3-pip curl
-mkdir -p ~/bin &amp;&amp; export PATH=~/bin:$PATH
-curl https://gitee.com/oschina/repo/raw/master/repo &gt; ~/bin/repo
-chmod +x ~/bin/repo</code></pre>
-                </div>
-              </div>
-            </div>
-          </li>
-
-          <li class="step">
-            <span class="step__index mono">02</span>
-            <div>
-              <h3 class="step__title">配置身份与 SSH</h3>
-              <p class="step__desc">先生成密钥，再把公钥添加到代码托管平台。邮箱与姓名会写进每一次提交，不要用临时值。</p>
-              <div class="step__body">
-                <div class="code">
-                  <div class="code__head">
-                    <span>bash / git</span>
-                    <button class="copy" type="button" data-copy>复制</button>
-                  </div>
-                  <pre><code>git config --global user.name "Your Name"
-git config --global user.email "you@example.com"
-ssh-keygen -t ed25519 -C "you@example.com"
-cat ~/.ssh/id_ed25519.pub</code></pre>
-                </div>
-              </div>
-            </div>
-          </li>
-
-          <li class="step">
-            <span class="step__index mono">03</span>
-            <div>
-              <h3 class="step__title">初始化清单</h3>
-              <p class="step__desc">创建一个空目录并初始化 manifest。分支要与目标发行版一致，不要长期停在过期的快照上。</p>
-              <div class="step__body">
-                <div class="code">
-                  <div class="code__head">
-                    <span>bash / repo init</span>
-                    <button class="copy" type="button" data-copy>复制</button>
-                  </div>
-                  <pre><code>mkdir ~/oh &amp;&amp; cd ~/oh
-repo init -u https://gitee.com/openharmony/manifest.git -b master --no-repo-verify</code></pre>
-                </div>
-              </div>
-            </div>
-          </li>
-
-          <li class="step">
-            <span class="step__index mono">04</span>
-            <div>
-              <h3 class="step__title">同步代码</h3>
-              <p class="step__desc">首次同步耗时取决于网络，建议并发数不要超过 8。大文件通过 Git LFS 管理，同步完再补一次。</p>
-              <div class="step__body">
-                <div class="code">
-                  <div class="code__head">
-                    <span>bash / repo sync</span>
-                    <button class="copy" type="button" data-copy>复制</button>
-                  </div>
-                  <pre><code>repo sync -c -j8
-repo forall -c 'git lfs pull'</code></pre>
-                </div>
-              </div>
-            </div>
-          </li>
-
-          <li class="step">
-            <span class="step__index mono">05</span>
-            <div>
-              <h3 class="step__title">编译验证</h3>
-              <p class="step__desc">先用一款熟悉的开发板跑通编译，确认工具链与依赖完整，再换目标产品。</p>
-              <div class="step__body">
-                <div class="code">
-                  <div class="code__head">
-                    <span>bash / build</span>
-                    <button class="copy" type="button" data-copy>复制</button>
-                  </div>
-                  <pre><code>./build.sh --product-name rk3568 --ccache</code></pre>
-                </div>
-              </div>
-            </div>
-          </li>
-        </ol>
-
-        <aside class="doc-aside" aria-label="命令速查与排错">
-          <div class="aside-card">
-            <p class="aside-card__title">常用命令</p>
-            <ul class="aside-list">
-              <li><span>查看改动</span><span class="mono">repo status</span></li>
-              <li><span>强制同步</span><span class="mono">repo sync --force-sync</span></li>
-              <li><span>丢弃改动</span><span class="mono">repo forall -c 'git reset --hard'</span></li>
-              <li><span>设备列表</span><span class="mono">hdc list targets</span></li>
-            </ul>
-          </div>
-
-          <div class="aside-card">
-            <p class="aside-card__title">排错顺序</p>
-            <p>同步失败先看是单个仓库还是清单问题；单个仓库用 <code>repo sync 路径</code> 重试，清单问题重新执行 <code>repo init</code>。</p>
-            <p>磁盘不足与 inode 用尽都会表现为“写入失败”，先看 <code>df -h</code> 与 <code>df -i</code>。</p>
-          </div>
-
-          <div class="aside-card">
-            <p class="aside-card__title">版本提醒</p>
-            <p>产品名、分支与编译参数随版本变化。执行前先对照目标版本的 release notes，本文命令只保证流程顺序。</p>
-          </div>
-        </aside>
-      </div>
-
-      <p class="callout"><strong>建议：</strong>第一次同步完成后，先编译再改代码。编译通过之前不要叠加自己的修改，否则很难判断问题来自环境还是改动。</p>
+    <section class="section container">
+      <p class="callout"><strong>待实现：</strong>本页内容尚未开始整理，先留占位。</p>
     </section>
   </main>
 

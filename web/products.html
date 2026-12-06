@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fafaf8">
-  <title>产品列表 · 入坑开源鸿蒙</title>
-  <meta name="description" content="团队在用的 OpenHarmony 开发板、模组、发行版与工具链索引。">
+  <title>产品 · 入坑开源鸿蒙</title>
+  <meta name="description" content="产品列表页面待实现。">
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
@@ -33,111 +33,16 @@
     <section class="page-head container" aria-labelledby="page-title">
       <div class="page-head__row">
         <div>
-          <p class="eyebrow">PRODUCTS / 产品列表</p>
-          <h1 class="page-title" id="page-title">手上有什么<br>板子</h1>
-          <p class="page-lede">团队实际在用的开发板、模组、发行版与工具链。每一条都标注适用系统与当前状态，方便按实验目标反查设备。</p>
+          <p class="eyebrow">PRODUCTS / 产品</p>
+          <h1 class="page-title" id="page-title">产品</h1>
+          <p class="page-lede">页面待实现。</p>
         </div>
         <canvas class="page-head__mark" data-mini-mark data-src="assets/img/openharmony-logo.png" width="56" height="66" aria-hidden="true"></canvas>
       </div>
-
-      <dl class="page-meta">
-        <div>
-          <dt>条目</dt>
-          <dd>06</dd>
-        </div>
-        <div>
-          <dt>分类</dt>
-          <dd>03</dd>
-        </div>
-        <div>
-          <dt>维护方式</dt>
-          <dd>手动</dd>
-        </div>
-      </dl>
     </section>
 
-    <section class="section container" aria-labelledby="products-title">
-      <div class="section-head">
-        <p class="eyebrow">01 / 索引</p>
-        <h2 class="heading" id="products-title">选型索引</h2>
-        <p class="section-head__note">状态取最近一次验证结果。</p>
-      </div>
-
-      <div class="product-grid">
-        <article class="product">
-          <p class="product__index mono">P-01</p>
-          <h3 class="product__title">RK3568 开发板</h3>
-          <p class="product__desc">标准系统的通用验证板，适合 ArkUI、图形栈与性能实验，资料与镜像都较完整。</p>
-          <p class="product__tags">
-            <span class="tag">标准系统</span>
-            <span class="tag">ARM64</span>
-            <span class="tag">开发板</span>
-          </p>
-          <p class="product__status"><span class="mono">4 GB / 32 GB</span><span class="status--reading">在读</span></p>
-        </article>
-
-        <article class="product">
-          <p class="product__index mono">P-02</p>
-          <h3 class="product__title">DAYU200</h3>
-          <p class="product__desc">带屏幕与外设的官方套件，适合完整 UI 演示、分布式联调与多设备实验。</p>
-          <p class="product__tags">
-            <span class="tag">标准系统</span>
-            <span class="tag">富设备</span>
-            <span class="tag">套件</span>
-          </p>
-          <p class="product__status"><span class="mono">RK3568</span><span class="status--reading">在读</span></p>
-        </article>
-
-        <article class="product">
-          <p class="product__index mono">P-03</p>
-          <h3 class="product__title">Hi3861 模组</h3>
-          <p class="product__desc">轻量系统入门板，适合 LiteOS-M、Wi-Fi 配网与传感器采集的最小闭环。</p>
-          <p class="product__tags">
-            <span class="tag">轻量系统</span>
-            <span class="tag">Wi-Fi</span>
-            <span class="tag">模组</span>
-          </p>
-          <p class="product__status"><span class="mono">Hi3861</span><span class="status--done">已归档</span></p>
-        </article>
-
-        <article class="product">
-          <p class="product__index mono">P-04</p>
-          <h3 class="product__title">OpenHarmony 5.0 Release</h3>
-          <p class="product__desc">标准系统基线版本，用于对照接口变化、release notes 与各子系统快照。</p>
-          <p class="product__tags">
-            <span class="tag">发行版</span>
-            <span class="tag">基线</span>
-            <span class="tag">标准系统</span>
-          </p>
-          <p class="product__status"><span class="mono">5.0</span><span class="status--reading">在读</span></p>
-        </article>
-
-        <article class="product">
-          <p class="product__index mono">P-05</p>
-          <h3 class="product__title">DevEco Studio</h3>
-          <p class="product__desc">应用与服务开发 IDE，包含模拟器、调试器与性能分析工具，是读 Framework 的入口。</p>
-          <p class="product__tags">
-            <span class="tag">工具链</span>
-            <span class="tag">IDE</span>
-            <span class="tag">调试</span>
-          </p>
-          <p class="product__status"><span class="mono">Windows / macOS</span><span class="status--common">常用</span></p>
-        </article>
-
-        <article class="product">
-          <p class="product__index mono">P-06</p>
-          <h3 class="product__title">HDF 外设套件</h3>
-          <p class="product__desc">GPIO、I2C、SPI 与 UART 的传感器组合，用于驱动实验与 HCS 配置练习。</p>
-          <p class="product__tags">
-            <span class="tag">驱动</span>
-            <span class="tag">外设</span>
-            <span class="tag">实验</span>
-          </p>
-          <p class="product__status"><span class="mono">GPIO / I2C / SPI</span><span class="status--reading">在读</span></p>
-        </article>
-      </div>
-
-      <p class="callout"><strong>说明：</strong>本页只维护团队实际验证过的设备与版本，不追求覆盖全部产品；价格、供货与替代型号不在维护范围内。</p>
+    <section class="section container">
+      <p class="callout"><strong>待实现：</strong>本页内容尚未开始整理，先留占位。</p>
     </section>
   </main>
 

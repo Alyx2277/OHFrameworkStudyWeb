@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fafaf8">
-  <title>深入专精 Kernel &amp; Drive · 入坑开源鸿蒙</title>
-  <meta name="description" content="OpenHarmony Kernel &amp; Drive 专精路径：启动链路、调度、内存、HDF 驱动、外设与移植。">
+  <title>专精 Kernel &amp; Drive · 入坑开源鸿蒙</title>
+  <meta name="description" content="Kernel &amp; Drive 专精页面待实现。">
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
@@ -34,8 +34,8 @@
       <div class="page-head__row">
         <div>
           <p class="eyebrow">KERNEL &amp; DRIVE / 深入专精</p>
-          <h1 class="page-title" id="page-title">从第一行启动日志<br>到第一个驱动</h1>
-          <p class="page-lede">先让板子跑起来，再读懂它为什么能跑起来。启动链路、调度与内存是底座，HDF 与外设是手感，移植与调试是把两者接上的那一步。</p>
+          <h1 class="page-title" id="page-title">Kernel &amp; Drive</h1>
+          <p class="page-lede">页面待实现。</p>
           <div class="track-switch" role="group" aria-label="专精方向">
             <a class="track-link" href="framework.html">Framework</a>
             <a class="track-link" href="kernel.html" aria-current="page">Kernel &amp; Drive</a>
@@ -43,148 +43,10 @@
         </div>
         <canvas class="page-head__mark" data-mini-mark data-src="assets/img/openharmony-logo.png" width="56" height="66" aria-hidden="true"></canvas>
       </div>
-
-      <dl class="page-meta">
-        <div>
-          <dt>模块</dt>
-          <dd>06</dd>
-        </div>
-        <div>
-          <dt>实验</dt>
-          <dd>03</dd>
-        </div>
-        <div>
-          <dt>入口</dt>
-          <dd>启动链路</dd>
-        </div>
-      </dl>
     </section>
 
-    <section class="section container" aria-labelledby="levels-title">
-      <div class="section-head">
-        <p class="eyebrow">01 / 深度</p>
-        <h2 class="heading" id="levels-title">四层深度</h2>
-        <p class="section-head__note">从能编译，到能让新板跑起来。</p>
-      </div>
-
-      <div class="levels">
-        <article class="level">
-          <p class="level__no mono">L-01</p>
-          <h3 class="level__title">能编译</h3>
-          <p class="level__desc">跑通一款板子的完整构建，知道产物落在哪里。</p>
-        </article>
-        <article class="level">
-          <p class="level__no mono">L-02</p>
-          <h3 class="level__title">能定位</h3>
-          <p class="level__desc">看懂启动日志，能把一次失败定位到具体阶段。</p>
-        </article>
-        <article class="level">
-          <p class="level__no mono">L-03</p>
-          <h3 class="level__title">能改</h3>
-          <p class="level__desc">改一个 HDF 驱动，让它按预期读写外设。</p>
-        </article>
-        <article class="level">
-          <p class="level__no mono">L-04</p>
-          <h3 class="level__title">能移植</h3>
-          <p class="level__desc">让一块新板走完启动、串口与基础外设。</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="section container" aria-labelledby="modules-title">
-      <div class="section-head">
-        <p class="eyebrow">02 / 模块</p>
-        <h2 class="heading" id="modules-title">在读模块</h2>
-        <p class="section-head__note">遇到问题就回到对应的那一层。</p>
-      </div>
-
-      <ol class="modules">
-        <li class="module">
-          <span class="module__index mono">01</span>
-          <div>
-            <h3 class="module__title">启动链路</h3>
-            <p class="module__desc">BootROM、U-Boot、内核与 init 的交接。重点是每一段日志对应的阶段与失败特征。</p>
-            <p class="module__tags"><span class="tag">启动</span><span class="tag">U-Boot</span><span class="tag">init</span></p>
-          </div>
-          <span class="module__status mono status--reading">在读</span>
-        </li>
-        <li class="module">
-          <span class="module__index mono">02</span>
-          <div>
-            <h3 class="module__title">进程与调度</h3>
-            <p class="module__desc">任务、优先级、时间片与 SMP。理解一次阻塞为什么会把问题传给下一个任务。</p>
-            <p class="module__tags"><span class="tag">调度</span><span class="tag">SMP</span><span class="tag">任务</span></p>
-          </div>
-          <span class="module__status mono status--reading">在读</span>
-        </li>
-        <li class="module">
-          <span class="module__index mono">03</span>
-          <div>
-            <h3 class="module__title">内存管理</h3>
-            <p class="module__desc">虚拟内存、slab、DMA 与内存映射。排查越界、泄漏与缓存一致性。</p>
-            <p class="module__tags"><span class="tag">内存</span><span class="tag">DMA</span><span class="tag">MMU</span></p>
-          </div>
-          <span class="module__status mono">待读</span>
-        </li>
-        <li class="module">
-          <span class="module__index mono">04</span>
-          <div>
-            <h3 class="module__title">HDF 驱动框架</h3>
-            <p class="module__desc">HCS 配置、设备绑定与生命周期。把“驱动能加载”拆成配置、匹配与初始化三段。</p>
-            <p class="module__tags"><span class="tag">HDF</span><span class="tag">HCS</span><span class="tag">驱动模型</span></p>
-          </div>
-          <span class="module__status mono status--reading">在读</span>
-        </li>
-        <li class="module">
-          <span class="module__index mono">05</span>
-          <div>
-            <h3 class="module__title">外设驱动</h3>
-            <p class="module__desc">GPIO、I2C、SPI 与 UART 的最小可用实现，以及中断与轮询的取舍。</p>
-            <p class="module__tags"><span class="tag">GPIO</span><span class="tag">I2C</span><span class="tag">UART</span></p>
-          </div>
-          <span class="module__status mono">待读</span>
-        </li>
-        <li class="module">
-          <span class="module__index mono">06</span>
-          <div>
-            <h3 class="module__title">移植与调试</h3>
-            <p class="module__desc">新板 bring-up、串口日志、hdc 与常见启动失败的定位顺序。</p>
-            <p class="module__tags"><span class="tag">移植</span><span class="tag">调试</span><span class="tag">hdc</span></p>
-          </div>
-          <span class="module__status mono">待读</span>
-        </li>
-      </ol>
-    </section>
-
-    <section class="section container" aria-labelledby="labs-title">
-      <div class="section-head">
-        <p class="eyebrow">03 / 实验</p>
-        <h2 class="heading" id="labs-title">三个动手实验</h2>
-        <p class="section-head__note">每个实验都要留下日志与结论。</p>
-      </div>
-
-      <div class="labs">
-        <article class="lab">
-          <p class="lab__index mono">LAB-01</p>
-          <h3 class="lab__title">点灯</h3>
-          <p class="lab__desc">从一个 GPIO 输出开始，验证 HCS 配置、驱动加载与引脚方向设置。</p>
-          <p class="lab__tags"><span class="tag">GPIO</span><span class="tag">入门</span></p>
-        </article>
-        <article class="lab">
-          <p class="lab__index mono">LAB-02</p>
-          <h3 class="lab__title">读一个 I2C 传感器</h3>
-          <p class="lab__desc">把温湿度传感器接上，完成地址扫描、寄存器读取与数据换算。</p>
-          <p class="lab__tags"><span class="tag">I2C</span><span class="tag">传感器</span></p>
-        </article>
-        <article class="lab">
-          <p class="lab__index mono">LAB-03</p>
-          <h3 class="lab__title">写一个最小 HDF 驱动</h3>
-          <p class="lab__desc">从 HCS 节点到驱动入口，完成绑定、初始化与一个可被调用的接口。</p>
-          <p class="lab__tags"><span class="tag">HDF</span><span class="tag">驱动</span></p>
-        </article>
-      </div>
-
-      <p class="callout"><strong>顺序建议：</strong>先让板子稳定启动并拿到串口日志，再动驱动。没有日志的移植只能靠猜，成本最高。</p>
+    <section class="section container">
+      <p class="callout"><strong>待实现：</strong>本页内容尚未开始整理，先留占位。</p>
     </section>
   </main>
 
