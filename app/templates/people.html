@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}人员组成 · 入坑开源鸿蒙{% endblock %}
+{% block head %}<link rel="stylesheet" href="/assets/css/app.css">{% endblock %}
+
+{% block content %}
+<section class="page-head container" aria-labelledby="page-title">
+  <div class="page-head__row">
+    <div>
+      <p class="eyebrow">PEOPLE / 人员组成</p>
+      <h1 class="page-title" id="page-title">谁在读<br>OpenHarmony</h1>
+      <p class="page-lede">成员记录在 SQLite 的 person 表中：姓名、职务（分组）、擅长内容。新增与修改用命令行完成。</p>
+    </div>
+    <canvas class="page-head__mark" data-mini-mark data-src="/assets/img/openharmony-logo.png" width="56" height="66" aria-hidden="true"></canvas>
+  </div>
+
+  <dl class="page-meta">
+    <div>
+      <dt>成员</dt>
+      <dd>{{ "%02d" | format(members | length) }}</dd>
+    </div>
+    <div>
+      <dt>笔记</dt>
+      <dd>{{ "%02d" | format(stats.posts) }}</dd>
+    </div>
+    <div>
+      <dt>最近更新</dt>
+      <dd>{% if stats.latest %}{{ stats.latest[5:7] }} / {{ stats.latest[8:10] }}{% else %}—{% endif %}</dd>
+    </div>
+  </dl>
+</section>
+
+<section class="section container" aria-labelledby="roster-title">
+  <div class="section-head">
+    <p class="eyebrow">02 / 名单</p>
+    <h2 class="heading" id="roster-title">成员与方向</h2>
+    <p class="section-head__note">数据来自 person 表，不在模板里硬编码。</p>
+  </div>
+
+  {% if members %}
+  <ol class="roster roster--people">
+    {% for member in members %}
+    <li class="roster__row">
+      <span class="roster__index mono">M-{{ "%02d" | format(loop.index) }}</span>
+      <span class="roster__name">{{ member.name }}</span>
+      <span class="roster__role mono">{{ member.role or "—" }}</span>
+      <span class="roster__focus">{{ member.expertise or "—" }}</span>
+    </li>
+    {% endfor %}
+  </ol>
+  {% else %}
+  <p class="mono roster__empty">还没有成员记录。执行 <code>python -m app.cli add-person 张三 --role "Framework 组" --expertise "ArkTS 状态管理"</code> 后刷新本页。</p>
+  {% endif %}
+</section>
+{% endblock %}

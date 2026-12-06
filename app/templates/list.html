@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}{{ heading }} · 入坑开源鸿蒙{% endblock %}
+{% block head %}<link rel="stylesheet" href="/assets/css/app.css">{% endblock %}
+
+{% block content %}
+<section class="page-head container">
+  <div class="page-head__row">
+    <div>
+      <p class="eyebrow">INDEX / 归档</p>
+      <h1 class="page-title">{{ heading }}</h1>
+      <p class="page-lede">{{ note }}</p>
+    </div>
+  </div>
+  <dl class="page-meta">
+    <div>
+      <dt>结果</dt>
+      <dd>{{ "%02d" | format(total) }}</dd>
+    </div>
+  </dl>
+</section>
+
+<section class="section container">
+  {% include "_notes.html" %}
+</section>
+{% endblock %}

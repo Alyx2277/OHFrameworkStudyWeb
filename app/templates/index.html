@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero container" aria-labelledby="hero-title">
+  <div class="hero__text">
+    <p class="eyebrow">OPENHARMONY · STUDY NOTES · 2026</p>
+    <h1 class="display" id="hero-title">入坑 OpenHarmony</h1>
+    <p class="hero__lede">OpenHarmony 是开放原子开源基金会孵化的开源操作系统。这里记录我们从 ArkTS、分布式软总线到图形栈与 HDF 驱动的阅读与实验，尽量把每一步写成可以复现的笔记。</p>
+    <div class="hero__actions">
+      <a class="btn" href="#notes">浏览笔记</a>
+      <a class="btn" href="#tags">按标签检索</a>
+    </div>
+    <dl class="stats">
+      <div class="stats__item">
+        <dt>笔记</dt>
+        <dd>{{ "%02d" | format(stats.posts) }}</dd>
+      </div>
+      <div class="stats__item">
+        <dt>标签</dt>
+        <dd>{{ "%02d" | format(stats.tags) }}</dd>
+      </div>
+      <div class="stats__item">
+        <dt>最近更新</dt>
+        <dd>{% if stats.latest %}{{ stats.latest[5:7] }} / {{ stats.latest[8:10] }}{% else %}—{% endif %}</dd>
+      </div>
+    </dl>
+  </div>
+
+  <figure class="field-card" data-field-card aria-labelledby="mark-title">
+    <canvas class="field-card__canvas"
+            data-linefield
+            data-src="/assets/img/openharmony-logo.png"
+            aria-hidden="true"></canvas>
+    <figcaption class="field-card__inner">
+      <p class="card-title" id="mark-title">OpenHarmony</p>
+    </figcaption>
+  </figure>
+</section>
+
+<section class="notes container" id="notes" aria-labelledby="notes-title">
+  <div class="section-head">
+    <p class="eyebrow">01 / 笔记</p>
+    <h2 class="heading" id="notes-title">最新笔记</h2>
+    <p class="section-head__note">按下标读，或先挑一个标签。</p>
+  </div>
+
+  <div class="tags" id="tags" role="group" aria-label="按标签筛选">
+    <button class="chip is-active" type="button" data-filter="all" aria-pressed="true">全部</button>
+    {% for tag in tags %}
+    <button class="chip" type="button" data-filter="{{ tag.name }}" aria-pressed="false">{{ tag.name }}</button>
+    {% endfor %}
+  </div>
+
+  {% include "_notes.html" %}
+</section>
+{% endblock %}

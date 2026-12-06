@@ -1,0 +1,36 @@
+{% if posts %}
+<ol class="notes__list" data-note-list>
+  {% for post in posts %}
+  <li class="note" data-tags="{{ post.tags | join(' ') }}" data-text="{{ post.title }} {{ post.summary }}">
+    <a class="note__link" href="/post/{{ post.slug }}">
+      <span class="note__index" aria-hidden="true">{{ "%02d" | format(start_index + loop.index) }}</span>
+      <span class="note__body">
+        <span class="note__title">{{ post.title }}</span>
+        <span class="note__summary">{{ post.summary }}</span>
+      </span>
+      <span class="note__meta">
+        <span>{{ post.pub_date }}</span>
+        <span>{{ post.word_count }} 字</span>
+        <span>{{ post.tags | join(' · ') }}</span>
+      </span>
+    </a>
+  </li>
+  {% endfor %}
+</ol>
+
+<div class="notes__status">
+  <p class="mono" data-filter-status aria-live="polite">显示 {{ posts | length }} / {{ posts | length }} 篇</p>
+  <p class="mono notes__empty" data-empty hidden>没有匹配的笔记</p>
+  <button class="link-btn" type="button" data-reset>清空筛选</button>
+</div>
+{% else %}
+<p class="mono notes__empty">没有匹配的笔记。往 content/posts/ 放一篇 Markdown，再执行一次入库即可。</p>
+{% endif %}
+
+{% if pages > 1 %}
+<nav class="pager" aria-label="分页">
+  {% if prev_url %}<a class="link-btn" href="{{ prev_url }}">← 上一页</a>{% endif %}
+  <span class="mono pager__info">第 {{ page }} / {{ pages }} 页 · 共 {{ total }} 篇</span>
+  {% if next_url %}<a class="link-btn" href="{{ next_url }}">下一页 →</a>{% endif %}
+</nav>
+{% endif %}

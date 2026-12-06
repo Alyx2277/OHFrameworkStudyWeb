@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fafaf8">
+  <title>{% block title %}入坑开源鸿蒙 · FallinOpenHarmony{% endblock %}</title>
+  <link rel="stylesheet" href="/assets/css/style.css">
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="nav">
+    <div class="nav__inner container">
+      <a class="brand" href="/" aria-label="入坑开源鸿蒙首页">
+        <canvas class="brand__mark" data-mini-mark data-src="/assets/img/openharmony-logo.png" width="22" height="26" aria-hidden="true"></canvas>
+        <span class="brand__text">入坑开源鸿蒙</span>
+        <span class="brand__tag">FALLIN OH</span>
+      </a>
+
+      <nav class="nav__links" aria-label="主导航">
+        <a href="/"{% if active == 'notes' %} aria-current="page"{% endif %}>笔记</a>
+        <a href="/people"{% if active == 'people' %} aria-current="page"{% endif %}>人员</a>
+        <a href="/repo.html">代码仓</a>
+        <a href="/products.html">产品</a>
+        <a href="/framework.html">专精</a>
+      </nav>
+
+      <form class="search" id="site-search" role="search" action="/search" method="get">
+        <label class="visually-hidden" for="q">搜索笔记</label>
+        <input class="input" id="q" name="q" type="search" value="{{ q | default('') }}" placeholder="搜索笔记…" autocomplete="off">
+        <kbd class="search__hint" aria-hidden="true">/</kbd>
+      </form>
+    </div>
+  </header>
+
+  <main id="main">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__about">
+        <p class="eyebrow">ABOUT / 关于</p>
+        <p class="footer__lede">入坑开源鸿蒙（FallinOpenHarmony）是一个开源的 OpenHarmony 学习笔记站。内容覆盖 ArkTS、分布式软总线、图形栈、内核与 HDF 驱动，按主题持续更新。</p>
+      </div>
+      <div class="footer__inner">
+        <p>开源项目 · 欢迎共建</p>
+        <p class="footer__meta">FALLIN OPENHARMONY</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/linefield.js" defer></script>
+  <script src="/assets/js/app.js" defer></script>
+</body>
+</html>
