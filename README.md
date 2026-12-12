@@ -97,6 +97,8 @@ python -m venv .venv
 
 同一姓名再次执行即更新；`/people` 页面按 `sort_order`、`id` 顺序展示。
 
+也可以直接打开 `/people`，点「编辑名单」在弹窗里新增、修改或删除成员，保存后页面自动刷新。编辑接口 `/admin/api/people` 目前未做鉴权，仅适合本地或内网部署，对外发布前需要补访问控制。
+
 ## 文档
 
 - [文章语法规范](docs/content-spec.md)

@@ -1,15 +1,15 @@
 {% extends "base.html" %}
 
-{% block title %}人员组成 · 入坑开源鸿蒙{% endblock %}
+{% block title %}团队构成 · 入坑开源鸿蒙{% endblock %}
 {% block head %}<link rel="stylesheet" href="/assets/css/app.css">{% endblock %}
 
 {% block content %}
 <section class="page-head container" aria-labelledby="page-title">
   <div class="page-head__row">
     <div>
-      <p class="eyebrow">PEOPLE / 人员组成</p>
-      <h1 class="page-title" id="page-title">谁在读<br>OpenHarmony</h1>
-      <p class="page-lede">成员记录在 SQLite 的 person 表中：姓名、职务（分组）、擅长内容。新增与修改用命令行完成。</p>
+      <p class="eyebrow">PEOPLE / 团队构成</p>
+      <h1 class="page-title" id="page-title">团队构成</h1>
+      <p class="page-lede">一起读代码、做实验、整理笔记的人，按方向分组。</p>
     </div>
     <canvas class="page-head__mark" data-mini-mark data-src="/assets/img/openharmony-logo.png" width="56" height="66" aria-hidden="true"></canvas>
   </div>
@@ -32,9 +32,9 @@
 
 <section class="section container" aria-labelledby="roster-title">
   <div class="section-head">
-    <p class="eyebrow">02 / 名单</p>
+    <p class="eyebrow">ROSTER / 名单</p>
     <h2 class="heading" id="roster-title">成员与方向</h2>
-    <p class="section-head__note">数据来自 person 表，不在模板里硬编码。</p>
+    <button class="btn people-edit-btn" type="button" data-open-editor>编辑名单</button>
   </div>
 
   {% if members %}
@@ -49,7 +49,65 @@
     {% endfor %}
   </ol>
   {% else %}
-  <p class="mono roster__empty">还没有成员记录。执行 <code>python -m app.cli add-person 张三 --role "Framework 组" --expertise "ArkTS 状态管理"</code> 后刷新本页。</p>
+  <p class="mono roster__empty">还没有成员记录。点「编辑名单」添加第一位成员。</p>
   {% endif %}
 </section>
+
+<dialog class="people-editor" id="people-editor" aria-labelledby="people-editor-title">
+  <div class="people-editor__head">
+    <div>
+      <p class="eyebrow">EDIT / 名单</p>
+      <h2 class="people-editor__title" id="people-editor-title">编辑名单</h2>
+    </div>
+    <button class="link-btn" type="button" data-close-editor>关闭</button>
+  </div>
+
+  <div class="people-editor__body">
+    <div>
+      {% if members %}
+      <ul class="people-editor__list">
+        {% for member in members %}
+        <li>
+          <button class="people-editor__pick" type="button"
+                  data-id="{{ member.id }}"
+                  data-name="{{ member.name }}"
+                  data-role="{{ member.role }}"
+                  data-expertise="{{ member.expertise }}">
+            <span class="people-editor__pick-name">{{ member.name }}</span>
+            <span class="people-editor__pick-role mono">{{ member.role or "—" }}</span>
+          </button>
+        </li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <p class="people-editor__empty">还没有成员，先在右侧添加。</p>
+      {% endif %}
+    </div>
+
+    <form class="people-editor__form" id="person-form">
+      <input type="hidden" name="person_id" value="">
+      <h3 class="people-editor__form-title" id="person-form-title">新增成员</h3>
+
+      <label class="people-editor__field">姓名
+        <input class="input" name="name" type="text" maxlength="40" required autocomplete="off">
+      </label>
+      <label class="people-editor__field">职务 / 分组
+        <input class="input" name="role" type="text" maxlength="60" autocomplete="off">
+      </label>
+      <label class="people-editor__field">擅长内容
+        <input class="input" name="expertise" type="text" maxlength="120" autocomplete="off">
+      </label>
+
+      <p class="people-editor__error" data-form-error role="alert"></p>
+
+      <div class="people-editor__actions">
+        <button class="btn" type="submit">保存</button>
+        <button class="link-btn" type="button" data-new-person>新增成员</button>
+        <button class="link-btn people-editor__danger" type="button" data-delete-person hidden>删除该成员</button>
+      </div>
+    </form>
+  </div>
+</dialog>
 {% endblock %}
+
+{% block scripts %}<script src="/assets/js/people.js" defer></script>{% endblock %}

@@ -77,7 +77,7 @@ def list_tags(conn) -> list[dict]:
 
 def list_people(conn) -> list[dict]:
     rows = conn.execute(
-        "SELECT name, role, expertise FROM person ORDER BY sort_order, id"
+        "SELECT id, name, role, expertise FROM person ORDER BY sort_order, id"
     ).fetchall()
     return [dict(row) for row in rows]
 

@@ -3,6 +3,7 @@
 启动：python -m uvicorn app.main:app --reload
 """
 
+import sqlite3
 from contextlib import asynccontextmanager
 from datetime import datetime
 from pathlib import Path
@@ -11,6 +12,7 @@ from fastapi import Depends, FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
+from pydantic import BaseModel
 
 from . import db, expert, ingest, query
 from . import render as markdown_render
@@ -22,6 +24,13 @@ templates = Jinja2Templates(directory=str(TEMPLATES_DIR))
 # 尚未接入后端的占位页，直接透传静态文件。
 LEGACY_PAGES = {"products"}
 EXPERT_IMAGE_SUFFIXES = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".svg"}
+
+
+class PersonPayload(BaseModel):
+    id: int | None = None
+    name: str
+    role: str = ""
+    expertise: str = ""
 
 
 @asynccontextmanager
@@ -116,6 +125,46 @@ def people_page(request: Request, conn=Depends(get_db)):
         members=query.list_people(conn),
         stats=query.stats(conn),
     )
+
+
+@app.post("/admin/api/people")
+def save_person(payload: PersonPayload, conn=Depends(get_db)):
+    """前端编辑窗口使用：有 id 则更新，无 id 则新增。"""
+    name = payload.name.strip()
+    if not name:
+        raise HTTPException(status_code=400, detail="姓名不能为空")
+    role = payload.role.strip()
+    expertise = payload.expertise.strip()
+    try:
+        if payload.id is None:
+            order = conn.execute(
+                "SELECT COALESCE(MAX(sort_order), 0) + 1 FROM person"
+            ).fetchone()[0]
+            conn.execute(
+                "INSERT INTO person (name, role, expertise, sort_order) VALUES (?, ?, ?, ?)",
+                (name, role, expertise, order),
+            )
+        else:
+            cursor = conn.execute(
+                "UPDATE person SET name = ?, role = ?, expertise = ? WHERE id = ?",
+                (name, role, expertise, payload.id),
+            )
+            if cursor.rowcount == 0:
+                raise HTTPException(status_code=404, detail="成员不存在")
+        conn.commit()
+    except sqlite3.IntegrityError:
+        conn.rollback()
+        raise HTTPException(status_code=409, detail="姓名已存在")
+    return {"ok": True}
+
+
+@app.delete("/admin/api/people/{person_id}")
+def remove_person(person_id: int, conn=Depends(get_db)):
+    cursor = conn.execute("DELETE FROM person WHERE id = ?", (person_id,))
+    conn.commit()
+    if cursor.rowcount == 0:
+        raise HTTPException(status_code=404, detail="成员不存在")
+    return {"ok": True}
 
 
 @app.get("/repo")
