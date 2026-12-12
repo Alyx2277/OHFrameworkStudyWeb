@@ -22,9 +22,9 @@
       <nav class="nav__links" aria-label="主导航">
         <a href="/"{% if active == 'notes' %} aria-current="page"{% endif %}>笔记</a>
         <a href="/people"{% if active == 'people' %} aria-current="page"{% endif %}>人员</a>
-        <a href="/repo.html">代码仓</a>
+        <a href="/repo"{% if active == 'repo' %} aria-current="page"{% endif %}>代码仓</a>
         <a href="/products.html">产品</a>
-        <a href="/framework.html">专精</a>
+        <a href="/expert"{% if active == 'expert' %} aria-current="page"{% endif %}>专精</a>
       </nav>
 
       <form class="search" id="site-search" role="search" action="/search" method="get">

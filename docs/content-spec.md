@@ -24,16 +24,22 @@ content/
 │       │   │   └── assets/          # 该文配图
 │       │   └── 04-ipc-overview.md   # 单文件文章
 └── private/                # 私有内容：被 .gitignore 忽略
-    ├── expert/             # 专精（一期只保留目录骨架，不参与入库）
-    ├── repo/               # 代码仓
+    ├── expert/             # 专精：/expert 页面直接读取，不入库
+    │   ├── framework/
+    │   ├── kernel/
+    │   ├── application/
+    │   ├── test/
+    │   ├── platform/
+    │   └── others/
+    ├── repo/               # 代码仓：/repo 页面读取 代码仓.md
     └── products/           # 产品
 ```
 
 | 目录 | 是否入库 | 是否进 Git | 用途 |
 | --- | --- | --- | --- |
 | `content/public/intro/` | 是 | 是 | 公开·入门，首页展示 |
-| `content/private/expert/` | 否（一期未实现） | 否 | 私有·专精 |
-| `content/private/repo/` | 否（一期未实现） | 否 | 私有·代码仓 |
+| `content/private/expert/` | 否（页面直接读取） | 否 | 私有·专精，`/expert` |
+| `content/private/repo/` | 否（页面直接读取） | 否 | 私有·代码仓，`/repo` |
 | `content/private/products/` | 否（一期未实现） | 否 | 私有·产品 |
 
 私有内容的忽略规则写在 `.gitignore`：
@@ -50,7 +56,29 @@ content/private/*/*
 - 只提交各级 `.gitkeep`，保证目录骨架在仓库里存在；
 - 新增下一层私有子目录时，只需创建目录并放一个 `.gitkeep`，规则已按通配写好。
 
-> 一期不实现私有内容的入库与访问。后续实现时需要单独的鉴权与路由，不能复用 `/post/`。
+> 私有内容不参与入库。代码仓与专精页使用独立路由直接读取文件，不复用 `/post/`；产品页尚未实现。
+
+### 1.1 专精板块目录
+
+`content/private/expert/` 下每个板块一个目录，`/expert` 单页通过 `?track=` 切换：
+
+| 目录 | 页面标签 | 访问地址 |
+| --- | --- | --- |
+| `framework/` | Framework | `/expert?track=framework` |
+| `kernel/` | Kernel & Drive | `/expert?track=kernel` |
+| `application/` | Application | `/expert?track=application` |
+| `test/` | Test | `/expert?track=test` |
+| `platform/` | Platform | `/expert?track=platform` |
+| `others/` | Others | `/expert?track=others` |
+
+板块内的文件规则：
+
+- `index.md`：板块总览，显示在板块内容顶部；
+- `*.md`：板块笔记，列在“笔记”列表，详情地址为 `/expert/{板块}/{文件名}`；
+- `*/index.md`：目录形式笔记，详情地址为 `/expert/{板块}/{目录名}`，配图放同目录 `assets/`，正文用 `./assets/x.png` 引用；
+- 以 `.` 或 `_` 开头的文件/目录不展示；
+- `title`、`date`、`summary` 读 Front Matter，缺省时分别取首个一级标题、文件修改时间与正文前 120 字；
+- 专精内容不经过入库，改完文件刷新页面即可；图片经 `/media/expert/...` 白名单提供，Markdown 源文件不能直接下载。
 
 ---
 

@@ -1,0 +1,14 @@
+{% macro toc_items(items) -%}
+  {%- for item in items %}
+  <li>
+    <a href="#{{ item.id }}">{{ item.name }}</a>
+    {%- if item.children %}
+    <ul>
+      {%- for child in item.children %}
+      <li><a href="#{{ child.id }}">{{ child.name }}</a></li>
+      {%- endfor %}
+    </ul>
+    {%- endif %}
+  </li>
+  {%- endfor %}
+{%- endmacro %}

@@ -11,7 +11,7 @@
 - `content/`：公开与私有内容；公开部分参与入库，私有部分被 git 忽略
 - `web/`：静态资源（CSS/JS/图片）与尚未接入后端的占位页
 
-页面现状：首页、文章详情、标签、搜索、人员全部由后端从 `content/` 与 SQLite 实时渲染，没有前端模拟数据；代码仓、产品、专精（Framework / Kernel & Drive）为占位页。
+页面现状：首页、文章详情、标签、搜索、人员全部由后端从 `content/` 与 SQLite 实时渲染，没有前端模拟数据；代码仓页直接渲染 `content/private/repo/代码仓.md`；专精页读取 `content/private/expert/` 下各板块目录，单页切换；产品页为占位页。
 
 ## 运行
 
@@ -46,6 +46,7 @@ python -m venv .venv
 │   ├── db.py                 # SQLite 建表与连接
 │   ├── ingest.py             # Markdown 入库：解析、渲染、落库、归档标签
 │   ├── render.py             # Markdown → HTML / 目录 / 纯文本 + 清洗
+│   ├── expert.py             # 专精目录读取：板块总览、笔记列表与详情
 │   ├── query.py              # 列表、详情、标签、搜索、人员
 │   ├── cli.py                # 命令行：ingest / add-person / list-people
 │   └── templates/            # Jinja2 模板
@@ -54,9 +55,15 @@ python -m venv .venv
 │   │   └── intro/            # 入门，首页展示
 │   │       ├── 2026/03-arkts-state/index.md   # 目录形式：适合带配图的长文
 │   │       └── 2026/04-ipc-overview.md        # 单文件形式：短笔记
-│   └── private/              # 私有内容，被 .gitignore 忽略，一期不实现
-│       ├── expert/           # 专精（仅 .gitkeep 入库）
-│       ├── repo/             # 代码仓
+│   └── private/              # 私有内容，被 .gitignore 忽略，只把目录骨架入库
+│       ├── expert/           # 专精：各板块一个目录，页面直接读取
+│       │   ├── framework/    #   Framework
+│       │   ├── kernel/       #   Kernel & Drive
+│       │   ├── application/  #   Application
+│       │   ├── test/         #   Test
+│       │   ├── platform/     #   Platform
+│       │   └── others/       #   Others
+│       ├── repo/             # 代码仓（页面直接读取 代码仓.md）
 │       └── products/         # 产品
 ├── data/blog.db              # SQLite 索引（自动生成，可删可重建）
 ├── docs/
@@ -65,10 +72,7 @@ python -m venv .venv
 │   ├── design.md             # 量化线场风格参考
 │   └── stylekit-brand-line-cards.html
 ├── web/                      # 静态资源与占位页
-│   ├── repo.html             # 代码仓（占位）
 │   ├── products.html         # 产品（占位）
-│   ├── framework.html        # Framework 专精（占位）
-│   ├── kernel.html           # Kernel & Drive 专精（占位）
 │   └── assets/{css,js,img}   # 由后端挂在 /assets
 └── assets/pic/               # 原始 logo
 ```
@@ -76,7 +80,8 @@ python -m venv .venv
 ## 写作规范
 
 - **公开·入门**：`content/public/intro/`，参与入库，展示在首页与标签页；
-- **私有**：`content/private/{expert,repo,products}/`，已被 `.gitignore` 忽略，一期只保留目录骨架、不参与入库；
+- **私有**：`content/private/{expert,repo,products}/`，已被 `.gitignore` 忽略，只提交目录骨架；
+- **私有·专精**：`content/private/expert/{framework,kernel,application,test,platform,others}/`，每个板块放 `index.md` 作总览、其余 `.md` 或 `*/index.md` 作笔记，`/expert` 页面直接读取，不入库；
 - 文章语法（目录形式、Front Matter、tag 归属、Markdown 支持范围、相对链接与图片）见 [文章语法规范](docs/content-spec.md)。
 
 入库命令：`python -m app.cli ingest`，或 `POST /admin/api/ingest`。
@@ -100,5 +105,5 @@ python -m venv .venv
 
 ## 说明
 
-- 代码仓、产品与专精页为占位页，内容待后续实现；首页与人员页不含模拟数据。
+- 代码仓页内容取自私有目录 `content/private/repo/代码仓.md`，专精页内容取自 `content/private/expert/` 下各板块目录，修改文件即更新页面；产品页仍为占位页；首页与人员页不含模拟数据。
 - 本仓库为开源版本：前后端代码与通用设计文档均开源；内部技术文档与运营资料另行维护，不包含在本仓库。

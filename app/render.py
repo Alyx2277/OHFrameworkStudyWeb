@@ -48,29 +48,36 @@ LINK_RE = re.compile(r"(?<!!)\[([^\]]*)\]\(([^)\s]+)")
 TAG_RE = re.compile(r"<[^>]+>")
 
 
-def _rewrite(url: str, source_path: str, kind: str) -> str | None:
+def _rewrite(url: str, source_path: str, kind: str, media_prefix: str, link_prefix: str) -> str | None:
     if url.startswith(("/", "#", "http://", "https://", "mailto:", "data:")):
         return None
     target = posixpath.normpath(posixpath.join(posixpath.dirname(source_path), url))
     if target.startswith(".."):
         return None
     if kind == "image":
-        return f"/media/posts/{target}"
+        return f"{media_prefix}/{target}"
     if target.endswith("/index.md"):
-        return f"/post/{target[: -len('/index.md')]}"
+        return f"{link_prefix}/{target[: -len('/index.md')]}"
     if target.endswith(".md"):
-        return f"/post/{target[: -len('.md')]}"
+        return f"{link_prefix}/{target[: -len('.md')]}"
     return None
 
 
-def rewrite_links(text: str, source_path: str) -> str:
-    """把 ./assets/a.png 改成 /media/posts/...，把 ./other.md 改成 /post/..."""
+def rewrite_links(
+    text: str,
+    source_path: str,
+    media_prefix: str = "/media/posts",
+    link_prefix: str = "/post",
+) -> str:
+    """把 ./assets/a.png 改成 media_prefix，把 ./other.md 改成 link_prefix。"""
     text = IMAGE_RE.sub(
-        lambda m: m.group(1) + (_rewrite(m.group(2), source_path, "image") or m.group(2)),
+        lambda m: m.group(1)
+        + (_rewrite(m.group(2), source_path, "image", media_prefix, link_prefix) or m.group(2)),
         text,
     )
     text = LINK_RE.sub(
-        lambda m: f"[{m.group(1)}]({_rewrite(m.group(2), source_path, 'link') or m.group(2)})",
+        lambda m: f"[{m.group(1)}]"
+        f"({_rewrite(m.group(2), source_path, 'link', media_prefix, link_prefix) or m.group(2)}",
         text,
     )
     return text
@@ -80,10 +87,19 @@ def to_text(html: str) -> str:
     return re.sub(r"\s+", " ", html_lib.unescape(TAG_RE.sub(" ", html))).strip()
 
 
-def render(md_text: str, source_path: str) -> dict:
-    """source_path 为相对 content/posts 的路径，用于解析文内相对链接。"""
-    md = markdown.Markdown(extensions=EXTENSIONS, extension_configs=EXTENSION_CONFIGS)
-    raw_html = md.convert(rewrite_links(md_text, source_path))
+def render(
+    md_text: str,
+    source_path: str,
+    toc_depth: str = "2-3",
+    media_prefix: str = "/media/posts",
+    link_prefix: str = "/post",
+) -> dict:
+    """source_path 为相对内容根目录的路径，用于解析文内相对链接。"""
+    configs = {**EXTENSION_CONFIGS, "toc": {"permalink": False, "toc_depth": toc_depth}}
+    md = markdown.Markdown(extensions=EXTENSIONS, extension_configs=configs)
+    raw_html = md.convert(
+        rewrite_links(md_text, source_path, media_prefix=media_prefix, link_prefix=link_prefix)
+    )
     clean_html = nh3.clean(raw_html, tags=ALLOWED_TAGS, attributes=ALLOWED_ATTRIBUTES)
     plain = to_text(clean_html)
     return {

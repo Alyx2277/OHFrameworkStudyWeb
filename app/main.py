@@ -4,6 +4,7 @@
 """
 
 from contextlib import asynccontextmanager
+from datetime import datetime
 from pathlib import Path
 
 from fastapi import Depends, FastAPI, HTTPException, Request
@@ -11,14 +12,16 @@ from fastapi.responses import FileResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
-from . import db, ingest, query
-from .config import PAGE_SIZE, POSTS_DIR, WEB_DIR
+from . import db, expert, ingest, query
+from . import render as markdown_render
+from .config import CONTENT_DIR, EXPERT_DIR, EXPERT_TRACKS, PAGE_SIZE, POSTS_DIR, REPO_DOC, WEB_DIR
 
 TEMPLATES_DIR = Path(__file__).resolve().parent / "templates"
 templates = Jinja2Templates(directory=str(TEMPLATES_DIR))
 
 # 尚未接入后端的占位页，直接透传静态文件。
-LEGACY_PAGES = {"repo", "products", "framework", "kernel"}
+LEGACY_PAGES = {"products"}
+EXPERT_IMAGE_SUFFIXES = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".svg"}
 
 
 @asynccontextmanager
@@ -115,6 +118,56 @@ def people_page(request: Request, conn=Depends(get_db)):
     )
 
 
+@app.get("/repo")
+def repo_page(request: Request):
+    """代码仓页：直接渲染 content/private/repo/代码仓.md，不经过数据库。"""
+    if not REPO_DOC.is_file():
+        raise HTTPException(status_code=404, detail="代码仓文档不存在")
+    doc = markdown_render.render(
+        REPO_DOC.read_text(encoding="utf-8"),
+        REPO_DOC.relative_to(CONTENT_DIR).as_posix(),
+        toc_depth="1-2",
+    )
+    updated = datetime.fromtimestamp(REPO_DOC.stat().st_mtime).strftime("%Y-%m-%d")
+    return render(request, "repo.html", active="repo", doc=doc, updated=updated)
+
+
+@app.get("/expert")
+def expert_page(request: Request, track: str = "framework"):
+    """专精页：单页切换各板块，内容来自 content/private/expert/{板块}/。"""
+    current = expert.get_track(track)
+    if current is None:
+        raise HTTPException(status_code=404, detail="专精板块不存在")
+    return render(
+        request, "expert.html",
+        active="expert",
+        tracks=EXPERT_TRACKS,
+        track=current,
+    )
+
+
+@app.get("/expert/{track}/{slug:path}")
+def expert_article(request: Request, track: str, slug: str):
+    post = expert.get_article(track, slug)
+    if not post:
+        raise HTTPException(status_code=404, detail="专精文章不存在")
+    return render(request, "expert_post.html", active="expert", post=post)
+
+
+@app.get("/media/expert/{path:path}")
+def expert_media(path: str):
+    """只放行专精目录下的图片，避免直接下载 Markdown 源文件。"""
+    root = EXPERT_DIR.resolve()
+    target = (root / path).resolve()
+    if (
+        root not in target.parents
+        or not target.is_file()
+        or target.suffix.lower() not in EXPERT_IMAGE_SUFFIXES
+    ):
+        raise HTTPException(status_code=404, detail="资源不存在")
+    return FileResponse(target)
+
+
 @app.get("/healthz")
 def healthz(conn=Depends(get_db)):
     return {"status": "ok", "posts": query.stats(conn)["posts"]}
@@ -134,6 +187,21 @@ def legacy_index():
 @app.get("/people.html")
 def legacy_people():
     return RedirectResponse("/people")
+
+
+@app.get("/repo.html")
+def legacy_repo():
+    return RedirectResponse("/repo")
+
+
+@app.get("/framework.html")
+def legacy_framework():
+    return RedirectResponse("/expert?track=framework")
+
+
+@app.get("/kernel.html")
+def legacy_kernel():
+    return RedirectResponse("/expert?track=kernel")
 
 
 @app.get("/{name}.html")

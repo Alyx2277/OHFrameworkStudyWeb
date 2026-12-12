@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% from "_toc.html" import toc_items %}
+
+{% block title %}代码仓 · 入坑开源鸿蒙{% endblock %}
+{% block head %}<link rel="stylesheet" href="/assets/css/app.css">{% endblock %}
+
+{% block content %}
+<article class="article container">
+  <p class="eyebrow article__crumb"><a href="/">首页</a> / REPOSITORY</p>
+
+  <div class="article__layout">
+    <div>
+      <h1 class="article__title">代码仓</h1>
+      <p class="article__meta mono">基线代码下载与编译 · 更新 {{ updated }}</p>
+
+      <div class="prose">{{ doc.html | safe }}</div>
+    </div>
+
+    {% if doc.toc %}
+    <aside class="toc" aria-label="页面目录">
+      <p class="eyebrow">目录</p>
+      <ul class="toc__list">
+        {{ toc_items(doc.toc) }}
+      </ul>
+    </aside>
+    {% endif %}
+  </div>
+</article>
+{% endblock %}

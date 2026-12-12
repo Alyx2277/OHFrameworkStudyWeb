@@ -13,6 +13,16 @@ from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parent.parent
 CONTENT_DIR = Path(os.getenv("CONTENT_DIR") or BASE_DIR / "content")
 POSTS_DIR = CONTENT_DIR / "public" / "intro"   # 唯一入库根目录
+REPO_DOC = CONTENT_DIR / "private" / "repo" / "代码仓.md"   # 代码仓页唯一来源
+EXPERT_DIR = CONTENT_DIR / "private" / "expert"             # 专精页内容根目录
+EXPERT_TRACKS = [
+    {"slug": "framework", "name": "Framework"},
+    {"slug": "kernel", "name": "Kernel & Drive"},
+    {"slug": "application", "name": "Application"},
+    {"slug": "test", "name": "Test"},
+    {"slug": "platform", "name": "Platform"},
+    {"slug": "others", "name": "Others"},
+]
 DB_PATH = Path(os.getenv("DB_PATH") or BASE_DIR / "data" / "blog.db")
 WEB_DIR = BASE_DIR / "web"
 

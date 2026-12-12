@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% from "_toc.html" import toc_items %}
+
+{% block title %}{{ post.title }} · {{ post.track.name }} · 入坑开源鸿蒙{% endblock %}
+{% block head %}<link rel="stylesheet" href="/assets/css/app.css">{% endblock %}
+
+{% block content %}
+<article class="article container">
+  <p class="eyebrow article__crumb">
+    <a href="/">首页</a> / <a href="/expert?track={{ post.track.slug }}">专精 · {{ post.track.name }}</a>
+  </p>
+
+  <div class="article__layout">
+    <div>
+      <h1 class="article__title">{{ post.title }}</h1>
+      <p class="article__meta mono">{{ post.date }} · {{ post.word_count }} 字</p>
+
+      <div class="prose">{{ post.html | safe }}</div>
+    </div>
+
+    {% if post.toc %}
+    <aside class="toc" aria-label="文章目录">
+      <p class="eyebrow">目录</p>
+      <ul class="toc__list">
+        {{ toc_items(post.toc) }}
+      </ul>
+    </aside>
+    {% endif %}
+  </div>
+</article>
+{% endblock %}

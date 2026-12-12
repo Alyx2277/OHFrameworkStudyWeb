@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}专精 · {{ track.name }} · 入坑开源鸿蒙{% endblock %}
+{% block head %}<link rel="stylesheet" href="/assets/css/app.css">{% endblock %}
+
+{% block content %}
+<section class="page-head container" aria-labelledby="page-title">
+  <div class="page-head__row">
+    <div>
+      <p class="eyebrow">EXPERT / 深入专精</p>
+      <h1 class="page-title" id="page-title">专精</h1>
+      <p class="page-lede">按方向整理的长期积累：从框架、内核到应用、测试与平台，每个板块各留一块可以持续补的地方。</p>
+      <div class="track-switch" role="group" aria-label="专精方向">
+        {% for item in tracks %}
+        <a class="track-link" href="/expert?track={{ item.slug }}"{% if item.slug == track.slug %} aria-current="page"{% endif %}>{{ item.name }}</a>
+        {% endfor %}
+      </div>
+    </div>
+    <canvas class="page-head__mark" data-mini-mark data-src="/assets/img/openharmony-logo.png" width="56" height="66" aria-hidden="true"></canvas>
+  </div>
+</section>
+
+<section class="section container">
+  {% if track.overview %}
+  <div class="prose">{{ track.overview.html | safe }}</div>
+  {% elif not track.articles %}
+  <p class="callout"><strong>{{ track.name }}：</strong>本板块内容整理中，稍后补上。</p>
+  {% endif %}
+
+  {% if track.articles %}
+  <div class="track-notes">
+    <div class="section-head">
+      <p class="eyebrow">NOTES / 笔记</p>
+      <h2 class="heading">{{ track.name }} 笔记</h2>
+      <p class="section-head__note">{{ track.articles | length }} 篇</p>
+    </div>
+
+    <ol class="notes__list">
+      {% for item in track.articles %}
+      <li class="note">
+        <a class="note__link" href="/expert/{{ track.slug }}/{{ item.slug }}">
+          <span class="note__index" aria-hidden="true">{{ "%02d" | format(loop.index) }}</span>
+          <span class="note__body">
+            <span class="note__title">{{ item.title }}</span>
+            <span class="note__summary">{{ item.summary }}</span>
+          </span>
+          <span class="note__meta">
+            <span>{{ item.date }}</span>
+            <span>{{ item.word_count }} 字</span>
+          </span>
+        </a>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}
